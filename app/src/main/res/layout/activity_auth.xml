@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Image de fond maquillage -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/maquillage_background"
+        android:contentDescription="Fond maquillage élégant"
+        android:alpha="0.9" />
+
+    <!-- Overlay sombre pour meilleure lisibilité -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <!-- Espace supérieur -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="40dp" />
+
+            <!-- Carte principale avec transparence -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="#E6FFFFFF"
+                app:strokeColor="#30FFFFFF"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="32dp">
+
+                    <!-- Logo/Titre -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Beauty Luxe"
+                        android:textSize="32sp"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:textColor="#B76E79"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/auth_subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Connectez-vous à votre univers"
+                        android:textSize="16sp"
+                        android:layout_gravity="center"
+                        android:textColor="#8B7355"
+                        android:layout_marginBottom="32dp" />
+
+                    <!-- Switch Mode -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="24dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Créer un compte"
+                            android:textSize="16sp"
+                            android:textColor="#5D4037"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/auth_switch_mode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:trackColor="@color/switch_track"
+                            app:thumbTint="@color/switch_thumb" />
+
+                    </LinearLayout>
+
+                    <!-- Champ Email -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Email"
+                        app:boxBackgroundColor="#FFFFFF"
+                        app:boxStrokeColor="#B76E79"
+                        app:hintTextColor="#B76E79"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:startIconDrawable="@drawable/ic_email"
+                        app:startIconTint="#B76E79">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/auth_email"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textEmailAddress"
+                            android:singleLine="true"
+                            android:textSize="16sp"
+                            android:textColor="#5D4037"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Champ Mot de passe -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:hint="Mot de passe"
+                        app:boxBackgroundColor="#FFFFFF"
+                        app:boxStrokeColor="#B76E79"
+                        app:hintTextColor="#B76E79"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:startIconDrawable="@drawable/ic_lock"
+                        app:startIconTint="#B76E79"
+                        app:endIconMode="password_toggle"
+                        app:endIconTint="#B76E79">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/auth_password"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPassword"
+                            android:singleLine="true"
+                            android:textSize="16sp"
+                            android:textColor="#5D4037"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Champ Confirmation mot de passe -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/auth_password_confirm_layout"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:hint="Confirmer le mot de passe"
+                        android:visibility="gone"
+                        app:boxBackgroundColor="#FFFFFF"
+                        app:boxStrokeColor="#B76E79"
+                        app:hintTextColor="#B76E79"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        app:startIconDrawable="@drawable/ic_lock"
+                        app:startIconTint="#B76E79"
+                        app:endIconMode="password_toggle"
+                        app:endIconTint="#B76E79">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/auth_password_confirm"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPassword"
+                            android:singleLine="true"
+                            android:textSize="16sp"
+                            android:textColor="#5D4037"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Message d'erreur -->
+                    <TextView
+                        android:id="@+id/auth_error_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#D32F2F"
+                        android:textSize="14sp"
+                        android:layout_marginTop="16dp"
+                        android:layout_gravity="center"
+                        android:visibility="gone" />
+
+                    <!-- Bouton Action -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/auth_action_btn"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="Se connecter"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="24dp"
+                        app:cornerRadius="16dp"
+                        android:backgroundTint="#B76E79"
+                        android:textColor="#FFFFFF"
+                        app:icon="@drawable/ic_login"
+                        app:iconTint="#FFFFFF"
+                        app:iconGravity="textEnd" />
+
+                    <!-- Mot de passe oublié -->
+                    <TextView
+                        android:id="@+id/auth_forgot_password"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mot de passe oublié ?"
+                        android:textSize="14sp"
+                        android:textColor="#8B7355"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="16dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:textStyle="italic" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Texte légal -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="En continuant, vous acceptez nos Conditions d'utilisation"
+                android:textSize="12sp"
+                android:textColor="#E0E0E0"
+                android:gravity="center"
+                android:layout_marginTop="16dp"
+                android:paddingHorizontal="16dp" />
+
+            <!-- Espace inférieur -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="40dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

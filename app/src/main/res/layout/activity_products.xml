@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/products_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <!-- AppBar avec Toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/products_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:elevation="4dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/products_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="Nos Produits"
+            app:titleTextColor="#B76E79" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Contenu défilant -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/products_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Barre de recherche -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:background="#FFFFFF"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_search"
+                        app:tint="#757575" />
+
+                    <EditText
+                        android:id="@+id/products_search"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:hint="Rechercher un produit..."
+                        android:textColorHint="#9E9E9E"
+                        android:singleLine="true"
+                        android:imeOptions="actionSearch"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="8dp"
+                        android:background="@android:color/transparent"
+                        android:textSize="15sp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Titre de section -->
+            <TextView
+                android:id="@+id/products_section_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Catalogue Beauté"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="#B76E79"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Grille de produits (2 colonnes) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <!-- COLONNE 1 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="8dp">
+
+                    <!-- PRODUIT 1 - AJOUT DE L'ID -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/prod_card_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/prod_img_1"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:scaleType="centerCrop"
+                                android:background="#F0F0F0"
+                                android:contentDescription="Mascara Maybelline Lash Sensational" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:id="@+id/prod_title_1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Mascara Maybelline Lash Sensational"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:textColor="#212121" />
+
+                                <TextView
+                                    android:id="@+id/prod_price_1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="59,99 DT"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#B76E79"
+                                    android:layout_marginTop="4dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/prod_add_btn_1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ajouter"
+                                    android:textSize="13sp"
+                                    android:layout_marginTop="8dp"
+                                    android:backgroundTint="#B76E79"
+                                    android:textColor="#FFFFFF" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- PRODUIT 3 - AJOUT DE L'ID -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/prod_card_3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/prod_img_3"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:scaleType="centerCrop"
+                                android:background="#F0F0F0"
+                                android:contentDescription="Pinceaux de Maquillage Professionnels" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:id="@+id/prod_title_3"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Pinceaux de Maquillage Professionnels"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:textColor="#212121" />
+
+                                <TextView
+                                    android:id="@+id/prod_price_3"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="39,50 DT"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#B76E79"
+                                    android:layout_marginTop="4dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/prod_add_btn_3"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ajouter"
+                                    android:textSize="13sp"
+                                    android:layout_marginTop="8dp"
+                                    android:backgroundTint="#B76E79"
+                                    android:textColor="#FFFFFF" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- PRODUIT 5 - AJOUT DE L'ID -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/prod_card_5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/prod_img_5"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:scaleType="centerCrop"
+                                android:background="#F0F0F0"
+                                android:contentDescription="Maybelline Lifter Gloss" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:id="@+id/prod_title_5"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Maybelline Lifter Gloss"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:textColor="#212121" />
+
+                                <TextView
+                                    android:id="@+id/prod_price_5"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="49,00 DT"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#B76E79"
+                                    android:layout_marginTop="4dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/prod_add_btn_5"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ajouter"
+                                    android:textSize="13sp"
+                                    android:layout_marginTop="8dp"
+                                    android:backgroundTint="#B76E79"
+                                    android:textColor="#FFFFFF" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- COLONNE 2 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp">
+
+                    <!-- PRODUIT 2 - AJOUT DE L'ID -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/prod_card_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/prod_img_2"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:scaleType="centerCrop"
+                                android:background="#F0F0F0"
+                                android:contentDescription="Essence Baby Got Glow and Blush" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:id="@+id/prod_title_2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Essence Baby Got Glow and Blush"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:textColor="#212121" />
+
+                                <TextView
+                                    android:id="@+id/prod_price_2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="49,90 DT"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#B76E79"
+                                    android:layout_marginTop="4dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/prod_add_btn_2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ajouter"
+                                    android:textSize="13sp"
+                                    android:layout_marginTop="8dp"
+                                    android:backgroundTint="#B76E79"
+                                    android:textColor="#FFFFFF" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- PRODUIT 4 - AJOUT DE L'ID -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/prod_card_4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/prod_img_4"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:scaleType="centerCrop"
+                                android:background="#F0F0F0"
+                                android:contentDescription="NOTE Drop Highlighter Liquide" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:id="@+id/prod_title_4"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="NOTE Drop Highlighter Liquide"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:textColor="#212121" />
+
+                                <TextView
+                                    android:id="@+id/prod_price_4"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="40,00 DT"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#B76E79"
+                                    android:layout_marginTop="4dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/prod_add_btn_4"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ajouter"
+                                    android:textSize="13sp"
+                                    android:layout_marginTop="8dp"
+                                    android:backgroundTint="#B76E79"
+                                    android:textColor="#FFFFFF" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- PRODUIT 6 - AJOUT DE L'ID -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/prod_card_6"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/prod_img_6"
+                                android:layout_width="match_parent"
+                                android:layout_height="140dp"
+                                android:scaleType="centerCrop"
+                                android:background="#F0F0F0"
+                                android:contentDescription="Palette Fards Nude Romantique" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:id="@+id/prod_title_6"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Palette Fards Nude Romantique"
+                                    android:textStyle="bold"
+                                    android:textSize="15sp"
+                                    android:maxLines="2"
+                                    android:ellipsize="end"
+                                    android:textColor="#212121" />
+
+                                <TextView
+                                    android:id="@+id/prod_price_6"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="65,00 DT"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#B76E79"
+                                    android:layout_marginTop="4dp" />
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/prod_add_btn_6"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ajouter"
+                                    android:textSize="13sp"
+                                    android:layout_marginTop="8dp"
+                                    android:backgroundTint="#B76E79"
+                                    android:textColor="#FFFFFF" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Espace pour le FAB -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="80dp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bouton flottant "Voir le panier" -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/products_go_cart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Voir le panier"
+        android:textColor="#FFFFFF"
+        android:layout_margin="16dp"
+        app:icon="@drawable/ic_shopping_cart"
+        app:backgroundTint="#B76E79"
+        app:iconTint="#FFFFFF"
+        app:layout_anchor="@+id/products_scroll"
+        app:layout_anchorGravity="bottom|end" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

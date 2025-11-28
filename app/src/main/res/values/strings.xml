@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- STRING OBLIGATOIRE pour le nom de l'application -->
+    <string name="app_name">Mon Application</string>
+
+    <!-- Strings pour l'authentification -->
+    <string name="welcome">Bienvenue</string>
+    <string name="login_subtitle">Connectez-vous pour continuer</string>
+    <string name="register_subtitle">Créez votre compte</string>
+    <string name="login_button">Se connecter</string>
+    <string name="register_button">S\'inscrire</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="terms_text">En continuant, vous acceptez nos Conditions d\'utilisation et notre Politique de confidentialité</string>
+
+    <!-- Strings pour ProductsActivity -->
+    <string name="cart_with_items">Panier (%d)</string>
+    <string name="view_cart">Voir le panier</string>
+    <string name="product_added_to_cart">%s ajouté au panier</string>
+
+    <!-- Strings pour le panier -->
+    <string name="my_cart">Mon Panier</string>
+    <string name="empty_cart_title">Votre panier est vide</string>
+    <string name="empty_cart_description">Découvrez nos produits et ajoutez-les à votre panier</string>
+    <string name="continue_shopping">Continuer les achats</string>
+    <string name="summary">Résumé</string>
+    <string name="subtotal">Sous-total</string>
+    <string name="shipping">Livraison</string>
+    <string name="free_shipping">Gratuite</string>
+    <string name="discount">Réduction</string>
+    <string name="total">Total</string>
+    <string name="validate_order">Valider la commande</string>
+</resources>
